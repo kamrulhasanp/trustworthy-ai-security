@@ -1,7 +1,6 @@
 # Trustworthy AI Security Suite
 
-[![DOI](https://zenodo.org/badge/DOI/<<YOUR-DOI>>.svg)](https://doi.org/<<YOUR-DOI>>)  
-<!-- 10.5281/zenodo.8475 -->
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25443696.svg)](https://doi.org/10.5281/zenodo.25443696)
 
 Free, open tools that keep AI-based cloud security accurate, fair, and hard to trick.
 Built on a laptop with no GPU. All five tools have a working first version.
@@ -178,6 +177,10 @@ Results and charts are written to `docs/`.
 
 ## License
 MIT. See `LICENSE`.
+
+## How to cite
+Hasan, M. K. (2026). Trustworthy AI Security Suite (v0.2.0) [Software]. Zenodo. https://doi.org/10.5281/zenodo.25443696
+Earlier version (v0.1.0, Tool 1 only): https://doi.org/10.5281/zenodo.23991518
 
 ## Author
 Md Kamrul Hasan, M.S. Cybersecurity, California State University, Dominguez Hills
