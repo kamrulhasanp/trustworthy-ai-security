@@ -25,6 +25,7 @@ What Tool 1 does:
 3. If either check raises an alert, trains a new model.
 4. Tests the old and new models side by side.
 5. Switches only if the new one is clearly better, and logs every decision.
+6. The baseline comparison below shows this pipeline performs about the same as retraining every day.
 
 ### Results on CIC-IDS2017 (share of attacks caught)
 | Day | Never updated | Self-updating pipeline |
@@ -50,6 +51,24 @@ Same method and same settings as the first dataset, with no tuning afterwards. F
 
 The pipeline worked on four of five days, even with 2% labeled. It failed on the web attack day, which had only 2 to 21 labeled attacks (and only 61 to 76 in the test). Rare new attack types with few examples are the weak spot on both datasets.
 
+
+### Baseline comparison: is the pipeline better than retraining every day?
+Four options on the same data and the same frozen settings: never update, retrain every day on the labeled slice (no alarms), drift alarm only (label-free check, switch right away), and the two-alarm pipeline. Share of attacks caught:
+
+| Dataset, labeled share | Never update | Retrain daily | Drift alarm only | Two-alarm pipeline |
+|---|---|---|---|---|
+| CIC-IDS2017, 20% (Wed / Thu / Fri) | 0 / 0 / 0.9% | 99.7 / 94.1 / 99.6% | 99.7 / **0.0** / 99.7% | 99.7 / 94.1 / 99.6% |
+| CIC-IDS2017, 5% | 0 / 0 / 0.8% | 98.4 / 83.4 / 99.1% | same as daily | same as daily |
+| CIC-IDS2017, 2% | 0 / 0 / 0.8% | 96.0 / 74.3 / 99.1% | same as daily | same as daily |
+| CSE-CIC-IDS2018, 20% (5 days) | 0 / 23 / 0 / 0 / 0% | 100 / 100 / 100 / 41 / 100% | same as daily | 100 / 99.8 / 100 / 41 / 100% |
+| CSE-CIC-IDS2018, 2% | 0 / 23 / 0 / 0 / 0% | 99.8 / 100 / 99.9 / 14.5 / 99.9% | same as daily | 99.8 / 99.8 / 99.9 / 14.5 / 99.9% |
+
+Findings:
+- Retraining every day matched the two-alarm pipeline within about 0.2 points in every test. It needs the same amount of labeling, because the pipeline's health check also needs a labeled slice every day.
+- The label-free drift alarm alone missed one day (CIC-IDS2017 Thursday, 20% labeled: 0% caught). The labeled health check caught it. I added that check after seeing the miss.
+- On CSE-CIC-IDS2018 Friday 16-02 the pipeline's side-by-side test blocked a switch, which cost 0.2 points of recall and a few false alarms (13 vs 4 at 20% labeled).
+- Every option failed on web attacks with only 2 to 21 labeled attacks (41% and 14.5%). That day needs more labeled examples.
+- So the pipeline does not beat simple scheduled retraining on these data. Every test day contained new attack types, so I could not test whether the alarms save work on a calm day.
 ---
 
 ## Tool 2: Fairness check
@@ -139,6 +158,8 @@ These are simple, untargeted attacks and not worst-case ones, so the robustness 
 - Tool 4: labels are noisy, "severe" is my own definition, no native-speaker review yet, and results are weak.
 - Tool 5 tests only simple attacks, not worst-case ones.
 - Both network datasets are known to contain labeling errors (Liu et al., 2022).
+- The pipeline did not beat retraining every day. The health check was added after seeing a miss. "Drift alarm only" is my own version of a standard check, not a published detector.
+- Every test day contained new attack types, so the alarms were never tested on a calm day.
 
 ## How to run
 Setup (Mac, Python 3.14):
@@ -161,7 +182,10 @@ Data (not included, kept out of GitHub):
 - Tool 4 text data, into `data_text/`: MLMA (Hugging Face `nedjmaou/MLMA_hate_speech`), HateCheck English (github.com/paul-rottger/hatecheck-data), HateCheck French and Arabic (Hugging Face `Paul/hatecheck-french` and `Paul/hatecheck-arabic`).
 
 Run, from the project folder:
-- Tool 1: `train.py`, `test_drift.py`, `retrain_experiment.py`, `drift_check.py`, `pipeline.py`, `rare_attack_experiment.py`, `pipeline_2018.py` (all in `tool1_drift/`)
+- Tool 1: `train.py`, `test_drift.py`, `retrain_experiment.py`, `drift_check.py`, `pipeline.py`, `rare_attack_experiment.py`, `pipeline_2018.py` `baseline_compare.py` `baseline_compare_2018.py`  (all in `tool1_drift/`)
+
+baseline_compare_2018.py needs models/model2018_v1.joblib, which pipeline_2018.py creates. Run that first."
+
 - Tool 2: `fairness_check.py`, `error_analysis.py` (in `tool2_fairness/`)
 - Tool 3: `early_warning.py`, `check_timestamps.py`, `adaptive_early_warning.py` (in `tool3_early_warning/`)
 - Tool 4 (use `.venv_nlp` for the last three): `peek_data.py`, `baseline_v2.py`, `embed_baseline.py`, `error_analysis_ar.py`, `hatecheck_test.py` (in `tool4_content/`)
