@@ -1,0 +1,41 @@
+slice,strategy,day,recall,false_alarms,retrained,switched,labeled_rows_used,attacks_in_test,attacks_in_labeled_slice
+0.2,Never update,Thu 15-02,0.0,0,0,0,0,9028,3010
+0.2,Never update,Fri 16-02,0.232,0,0,0,0,103230,34410
+0.2,Never update,Wed 21-02,0.0,4,0,0,0,118029,39343
+0.2,Never update,Thu 22-02,0.0,7,0,0,0,61,21
+0.2,Never update,Fri 02-03,0.0,0,0,0,0,49257,16419
+0.2,Retrain daily,Thu 15-02,1.0,10,1,1,60000,9028,3010
+0.2,Retrain daily,Fri 16-02,1.0,4,1,1,60000,103230,34410
+0.2,Retrain daily,Wed 21-02,1.0,3,1,1,60000,118029,39343
+0.2,Retrain daily,Thu 22-02,0.41,3,1,1,60000,61,21
+0.2,Retrain daily,Fri 02-03,1.0,0,1,1,60000,49257,16419
+0.2,Drift alarm only,Thu 15-02,1.0,10,1,1,60000,9028,3010
+0.2,Drift alarm only,Fri 16-02,1.0,4,1,1,60000,103230,34410
+0.2,Drift alarm only,Wed 21-02,1.0,3,1,1,60000,118029,39343
+0.2,Drift alarm only,Thu 22-02,0.41,3,1,1,60000,61,21
+0.2,Drift alarm only,Fri 02-03,1.0,0,1,1,60000,49257,16419
+0.2,Two-alarm pipeline,Thu 15-02,1.0,10,1,1,60000,9028,3010
+0.2,Two-alarm pipeline,Fri 16-02,0.998,13,1,0,60000,103230,34410
+0.2,Two-alarm pipeline,Wed 21-02,1.0,3,1,1,60000,118029,39343
+0.2,Two-alarm pipeline,Thu 22-02,0.41,3,1,1,60000,61,21
+0.2,Two-alarm pipeline,Fri 02-03,1.0,0,1,1,60000,49257,16419
+0.02,Never update,Thu 15-02,0.0,0,0,0,0,11060,301
+0.02,Never update,Fri 16-02,0.232,0,0,0,0,126457,3441
+0.02,Never update,Wed 21-02,0.0,4,0,0,0,144586,3934
+0.02,Never update,Thu 22-02,0.0,8,0,0,0,76,2
+0.02,Never update,Fri 02-03,0.0,0,0,0,0,60340,1642
+0.02,Retrain daily,Thu 15-02,0.998,14,1,1,6000,11060,301
+0.02,Retrain daily,Fri 16-02,1.0,4,1,1,6000,126457,3441
+0.02,Retrain daily,Wed 21-02,0.999,5,1,1,6000,144586,3934
+0.02,Retrain daily,Thu 22-02,0.145,11,1,1,6000,76,2
+0.02,Retrain daily,Fri 02-03,0.999,2,1,1,6000,60340,1642
+0.02,Drift alarm only,Thu 15-02,0.998,14,1,1,6000,11060,301
+0.02,Drift alarm only,Fri 16-02,1.0,4,1,1,6000,126457,3441
+0.02,Drift alarm only,Wed 21-02,0.999,5,1,1,6000,144586,3934
+0.02,Drift alarm only,Thu 22-02,0.145,11,1,1,6000,76,2
+0.02,Drift alarm only,Fri 02-03,0.999,2,1,1,6000,60340,1642
+0.02,Two-alarm pipeline,Thu 15-02,0.998,14,1,1,6000,11060,301
+0.02,Two-alarm pipeline,Fri 16-02,0.998,12,1,0,6000,126457,3441
+0.02,Two-alarm pipeline,Wed 21-02,0.999,5,1,1,6000,144586,3934
+0.02,Two-alarm pipeline,Thu 22-02,0.145,11,1,1,6000,76,2
+0.02,Two-alarm pipeline,Fri 02-03,0.999,2,1,1,6000,60340,1642
