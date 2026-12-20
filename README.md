@@ -1,12 +1,12 @@
 # Trustworthy AI Security Suite
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25443696.svg)](https://doi.org/10.5281/zenodo.25443696)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25460757.svg)](https://doi.org/10.5281/zenodo.25460757)
 
 Free, open tools that keep AI-based cloud security accurate, fair, and hard to trick.
 Built on a laptop with no GPU. All five tools have a working first version.
 
 ## Status
-- Tool 1: Self-updating threat detector (done, tested on two datasets)
+- Tool 1: Self-updating threat detector (done, tested on two datasets, with a baseline comparison)
 - Tool 2: Fairness check (done)
 - Tool 3: Early warning system (done, with an adaptive version)
 - Tool 4: Harmful content detector (done, English, French, Arabic)
@@ -25,7 +25,8 @@ What Tool 1 does:
 3. If either check raises an alert, trains a new model.
 4. Tests the old and new models side by side.
 5. Switches only if the new one is clearly better, and logs every decision.
-6. The baseline comparison below shows this pipeline performs about the same as retraining every day.
+
+Step by step, that is the whole pipeline. In my baseline comparison (below), it performed about the same as simply retraining every day.
 
 ### Results on CIC-IDS2017 (share of attacks caught)
 | Day | Never updated | Self-updating pipeline |
@@ -51,7 +52,6 @@ Same method and same settings as the first dataset, with no tuning afterwards. F
 
 The pipeline worked on four of five days, even with 2% labeled. It failed on the web attack day, which had only 2 to 21 labeled attacks (and only 61 to 76 in the test). Rare new attack types with few examples are the weak spot on both datasets.
 
-
 ### Baseline comparison: is the pipeline better than retraining every day?
 Four options on the same data and the same frozen settings: never update, retrain every day on the labeled slice (no alarms), drift alarm only (label-free check, switch right away), and the two-alarm pipeline. Share of attacks caught:
 
@@ -69,6 +69,7 @@ Findings:
 - On CSE-CIC-IDS2018 Friday 16-02 the pipeline's side-by-side test blocked a switch, which cost 0.2 points of recall and a few false alarms (13 vs 4 at 20% labeled).
 - Every option failed on web attacks with only 2 to 21 labeled attacks (41% and 14.5%). That day needs more labeled examples.
 - So the pipeline does not beat simple scheduled retraining on these data. Every test day contained new attack types, so I could not test whether the alarms save work on a calm day.
+
 ---
 
 ## Tool 2: Fairness check
@@ -182,10 +183,8 @@ Data (not included, kept out of GitHub):
 - Tool 4 text data, into `data_text/`: MLMA (Hugging Face `nedjmaou/MLMA_hate_speech`), HateCheck English (github.com/paul-rottger/hatecheck-data), HateCheck French and Arabic (Hugging Face `Paul/hatecheck-french` and `Paul/hatecheck-arabic`).
 
 Run, from the project folder:
-- Tool 1: `train.py`, `test_drift.py`, `retrain_experiment.py`, `drift_check.py`, `pipeline.py`, `rare_attack_experiment.py`, `pipeline_2018.py` `baseline_compare.py` `baseline_compare_2018.py`  (all in `tool1_drift/`)
-
-baseline_compare_2018.py needs models/model2018_v1.joblib, which pipeline_2018.py creates. Run that first."
-
+- Tool 1 (all in `tool1_drift/`): `train.py`, `test_drift.py`, `retrain_experiment.py`, `drift_check.py`, `pipeline.py`, `rare_attack_experiment.py`, `pipeline_2018.py`, `baseline_compare.py`, `baseline_compare_2018.py`
+  - Note: `baseline_compare_2018.py` needs `models/model2018_v1.joblib`, which `pipeline_2018.py` creates. Run that one first.
 - Tool 2: `fairness_check.py`, `error_analysis.py` (in `tool2_fairness/`)
 - Tool 3: `early_warning.py`, `check_timestamps.py`, `adaptive_early_warning.py` (in `tool3_early_warning/`)
 - Tool 4 (use `.venv_nlp` for the last three): `peek_data.py`, `baseline_v2.py`, `embed_baseline.py`, `error_analysis_ar.py`, `hatecheck_test.py` (in `tool4_content/`)
@@ -195,7 +194,7 @@ Results and charts are written to `docs/`.
 
 ## Data and citations
 - CIC-IDS2017 and CSE-CIC-IDS2018, Canadian Institute for Cybersecurity, University of New Brunswick. Sharafaldin, Lashkari, and Ghorbani, "Toward Generating a New Intrusion Detection Dataset and Intrusion Traffic Characterization," ICISSP 2018.
-- Liu, Engelen, Lynar, Essam, and Joosen, work on errors in these datasets, IEEE CNS 2022, DOI 10.1109/CNS56114.2022.9947235.
+- Liu, Engelen, Lynar, Essam, and Joosen, "Error Prevalence in NIDS datasets: A Case Study on CIC-IDS-2017 and CSE-CIC-IDS-2018," IEEE CNS 2022, DOI 10.1109/CNS56114.2022.9947235.
 - MLMA (MIT license): Ousidhoum, Lin, Zhang, Song, and Yeung, "Multilingual and Multi-Aspect Hate Speech Analysis," EMNLP 2019.
 - HateCheck (CC BY 4.0): Rottger et al., "HateCheck: Functional Tests for Hate Speech Detection Models," ACL 2021, and its multilingual version.
 
@@ -203,8 +202,9 @@ Results and charts are written to `docs/`.
 MIT. See `LICENSE`.
 
 ## How to cite
-Hasan, M. K. (2026). Trustworthy AI Security Suite (v0.2.0) [Software]. Zenodo. https://doi.org/10.5281/zenodo.25443696
-Earlier version (v0.1.0, Tool 1 only): https://doi.org/10.5281/zenodo.23991518
+Hasan, M. K. (2026). Trustworthy AI Security Suite (v0.3.0) [Software]. Zenodo. https://doi.org/10.5281/zenodo.25460757
+
+Earlier versions: v0.2.0 (all five tools) https://doi.org/10.5281/zenodo.25443696, v0.1.0 (Tool 1 only) https://doi.org/10.5281/zenodo.23991518
 
 ## Author
 Md Kamrul Hasan, M.S. Cybersecurity, California State University, Dominguez Hills

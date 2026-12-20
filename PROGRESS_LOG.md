@@ -35,3 +35,8 @@
 2026-12-20 | Release v0.2.0 published and archived on Zenodo, covering all five tools. DOI v0.2.0: 10.5281/zenodo.25443696. DOI v0.1.0 (Tool 1 only): 10.5281/zenodo.23991518. Correction: the 2026-11-07 entry and the README gave the v0.1.0 DOI as 10.5281/zenodo.8475, which was wrong. README badge and citation fixed. Note: the README rewrite, LICENSE, and requirements_nlp.txt that the 2026-12-17 entry lists as fixes were completed on 2026-12-19 and 2026-12-20.
 
 2026-12-20 | Baseline comparison on CSE-CIC-IDS2018 (tool1_drift/baseline_compare_2018.py), 20% and 2% labeled. Retrain daily and drift-alarm-only matched the two-alarm pipeline on 4 of 5 days. The pipeline's shadow test blocked a switch on Fri 16-02 (recall 0.998 vs 1.000, false alarms 13 vs 4 at 20%; 12 vs 4 at 2%). Thu 22-02 (web attacks, 2 to 21 labeled attacks) failed for all options (0.41 and 0.145). Across both datasets, daily retraining matched the pipeline within about 0.2 points; the only clear pipeline gain was CIC-IDS2017 Thu at 20% where drift-only missed. Conclusion: the pipeline does not beat scheduled retraining on these data; preprint to be reframed as an evidence study. Files: docs/baseline2018_results.csv, docs/baseline2018_chart*.png.
+
+## 2026-12-20 (evening)
+- Published release v0.3.0 (baseline comparison). DOI: 10.5281/zenodo.25460757
+- Rewrote the preprint as an evidence study (Preprint_Draft_v2.docx). Ten references checked online.
+- Updated README with the new DOI.
