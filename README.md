@@ -207,4 +207,4 @@ Hasan, M. K. (2026). Trustworthy AI Security Suite (v0.3.0) [Software]. Zenodo. 
 Earlier versions: v0.2.0 (all five tools) https://doi.org/10.5281/zenodo.25443696, v0.1.0 (Tool 1 only) https://doi.org/10.5281/zenodo.23991518
 
 ## Author
-Md Kamrul Hasan, M.S. Cybersecurity, California State University, Dominguez Hills
+Md Kamrul Hasan, M.S. Cybersecurity, California State University, Dominguez Hills, LA, CA, USA.
