@@ -1,0 +1,160 @@
+
+===== EXPERIMENT 1: new attack types (Wed, Thu, Fri); labeled slice 20%; 5 seeds =====
+Recall (mean, std, worst seed):
+                            mean    std    min
+strategy             step                     
+Never update         Fri   0.007  0.004  0.001
+                     Thu   0.000  0.000  0.000
+                     Wed   0.000  0.000  0.000
+Retrain daily        Fri   0.994  0.001  0.993
+                     Thu   0.917  0.024  0.877
+                     Wed   0.997  0.001  0.996
+Drift alarm (KS)     Fri   0.994  0.001  0.993
+                     Thu   0.917  0.024  0.877
+                     Wed   0.997  0.001  0.996
+Drift alarm (BBSD)   Fri   0.994  0.001  0.993
+                     Thu   0.917  0.024  0.877
+                     Wed   0.997  0.001  0.996
+Drift alarm (domain) Fri   0.994  0.001  0.993
+                     Thu   0.917  0.024  0.877
+                     Wed   0.997  0.001  0.996
+Two-alarm pipeline   Fri   0.994  0.001  0.993
+                     Thu   0.917  0.024  0.877
+                     Wed   0.997  0.001  0.996
+
+Per run (mean over seeds): retrains, switches, labeled rows used, false alarms:
+                      retrains  switches  labeled    fa
+strategy                                               
+Never update               0.0       0.0      0.0  37.4
+Retrain daily              3.0       3.0  30000.0  23.8
+Drift alarm (KS)           3.0       3.0  30000.0  23.8
+Drift alarm (BBSD)         3.0       3.0  30000.0  23.8
+Drift alarm (domain)       3.0       3.0  30000.0  23.8
+Two-alarm pipeline         3.0       3.0  30000.0  23.8
+
+Recall difference to 'Retrain daily' (mean over seeds and steps; worst single case):
+  Never update           mean -0.9670   worst -0.9978
+  Drift alarm (KS)       mean +0.0000   worst +0.0000
+  Drift alarm (BBSD)     mean +0.0000   worst +0.0000
+  Drift alarm (domain)   mean +0.0000   worst +0.0000
+  Two-alarm pipeline     mean +0.0000   worst +0.0000
+
+===== EXPERIMENT 1: new attack types (Wed, Thu, Fri); labeled slice 2%; 5 seeds =====
+Recall (mean, std, worst seed):
+                            mean    std    min
+strategy             step                     
+Never update         Fri   0.007  0.004  0.001
+                     Thu   0.000  0.000  0.000
+                     Wed   0.000  0.000  0.000
+Retrain daily        Fri   0.985  0.004  0.978
+                     Thu   0.791  0.079  0.721
+                     Wed   0.958  0.009  0.946
+Drift alarm (KS)     Fri   0.985  0.004  0.978
+                     Thu   0.791  0.079  0.721
+                     Wed   0.958  0.009  0.946
+Drift alarm (BBSD)   Fri   0.985  0.004  0.978
+                     Thu   0.791  0.079  0.721
+                     Wed   0.958  0.009  0.946
+Drift alarm (domain) Fri   0.985  0.004  0.978
+                     Thu   0.791  0.079  0.721
+                     Wed   0.958  0.009  0.946
+Two-alarm pipeline   Fri   0.985  0.004  0.978
+                     Thu   0.791  0.079  0.721
+                     Wed   0.958  0.009  0.946
+
+Per run (mean over seeds): retrains, switches, labeled rows used, false alarms:
+                      retrains  switches  labeled    fa
+strategy                                               
+Never update               0.0       0.0      0.0  43.8
+Retrain daily              3.0       3.0   3000.0  23.0
+Drift alarm (KS)           3.0       3.0   3000.0  23.0
+Drift alarm (BBSD)         3.0       3.0   3000.0  23.0
+Drift alarm (domain)       3.0       3.0   3000.0  23.0
+Two-alarm pipeline         3.0       3.0   3000.0  23.0
+
+Recall difference to 'Retrain daily' (mean over seeds and steps; worst single case):
+  Never update           mean -0.9091   worst -0.9869
+  Drift alarm (KS)       mean +0.0000   worst +0.0000
+  Drift alarm (BBSD)     mean +0.0000   worst +0.0000
+  Drift alarm (domain)   mean +0.0000   worst +0.0000
+  Two-alarm pipeline     mean +0.0000   worst +0.0000
+
+===== EXPERIMENT 2: calm days (Wednesday traffic again); labeled slice 20%; 5 seeds =====
+Recall (mean, std, worst seed):
+                                         mean    std    min
+strategy             step                                  
+Never update         Wed (new attacks)  0.000  0.000  0.000
+                     Wed calm 1         0.000  0.000  0.000
+                     Wed calm 2         0.000  0.000  0.000
+Retrain daily        Wed (new attacks)  0.997  0.001  0.996
+                     Wed calm 1         0.999  0.000  0.998
+                     Wed calm 2         0.999  0.000  0.998
+Drift alarm (KS)     Wed (new attacks)  0.997  0.001  0.996
+                     Wed calm 1         0.997  0.001  0.996
+                     Wed calm 2         0.997  0.001  0.996
+Drift alarm (BBSD)   Wed (new attacks)  0.997  0.001  0.996
+                     Wed calm 1         0.997  0.001  0.996
+                     Wed calm 2         0.997  0.001  0.996
+Drift alarm (domain) Wed (new attacks)  0.997  0.001  0.996
+                     Wed calm 1         0.997  0.001  0.996
+                     Wed calm 2         0.997  0.001  0.996
+Two-alarm pipeline   Wed (new attacks)  0.997  0.001  0.996
+                     Wed calm 1         0.997  0.001  0.996
+                     Wed calm 2         0.997  0.001  0.996
+
+Per run (mean over seeds): retrains, switches, labeled rows used, false alarms:
+                      retrains  switches  labeled    fa
+strategy                                               
+Never update               0.0       0.0      0.0   1.0
+Retrain daily              3.0       3.0  30000.0  16.8
+Drift alarm (KS)           1.0       1.0  10000.0  16.0
+Drift alarm (BBSD)         1.0       1.0  10000.0  16.0
+Drift alarm (domain)       1.0       1.0  10000.0  16.0
+Two-alarm pipeline         1.0       1.0  10000.0  16.0
+
+Recall difference to 'Retrain daily' (mean over seeds and steps; worst single case):
+  Never update           mean -0.9979   worst -0.9989
+  Drift alarm (KS)       mean -0.0013   worst -0.0029
+  Drift alarm (BBSD)     mean -0.0013   worst -0.0029
+  Drift alarm (domain)   mean -0.0013   worst -0.0029
+  Two-alarm pipeline     mean -0.0013   worst -0.0029
+
+===== EXPERIMENT 2: calm days (Wednesday traffic again); labeled slice 2%; 5 seeds =====
+Recall (mean, std, worst seed):
+                                         mean    std    min
+strategy             step                                  
+Never update         Wed (new attacks)  0.000  0.000  0.000
+                     Wed calm 1         0.000  0.000  0.000
+                     Wed calm 2         0.000  0.000  0.000
+Retrain daily        Wed (new attacks)  0.958  0.009  0.946
+                     Wed calm 1         0.979  0.004  0.973
+                     Wed calm 2         0.987  0.002  0.985
+Drift alarm (KS)     Wed (new attacks)  0.958  0.009  0.946
+                     Wed calm 1         0.957  0.009  0.945
+                     Wed calm 2         0.959  0.008  0.948
+Drift alarm (BBSD)   Wed (new attacks)  0.958  0.009  0.946
+                     Wed calm 1         0.957  0.009  0.945
+                     Wed calm 2         0.959  0.008  0.948
+Drift alarm (domain) Wed (new attacks)  0.958  0.009  0.946
+                     Wed calm 1         0.957  0.009  0.945
+                     Wed calm 2         0.959  0.008  0.948
+Two-alarm pipeline   Wed (new attacks)  0.958  0.009  0.946
+                     Wed calm 1         0.957  0.009  0.945
+                     Wed calm 2         0.959  0.008  0.948
+
+Per run (mean over seeds): retrains, switches, labeled rows used, false alarms:
+                      retrains  switches  labeled    fa
+strategy                                               
+Never update               0.0       0.0      0.0   1.0
+Retrain daily              3.0       3.0   3000.0  10.2
+Drift alarm (KS)           1.0       1.0   1000.0   6.6
+Drift alarm (BBSD)         1.0       1.0   1000.0   6.6
+Drift alarm (domain)       1.0       1.0   1000.0   6.6
+Two-alarm pipeline         1.0       1.0   1000.0   6.6
+
+Recall difference to 'Retrain daily' (mean over seeds and steps; worst single case):
+  Never update           mean -0.9747   worst -0.9899
+  Drift alarm (KS)       mean -0.0167   worst -0.0385
+  Drift alarm (BBSD)     mean -0.0167   worst -0.0385
+  Drift alarm (domain)   mean -0.0167   worst -0.0385
+  Two-alarm pipeline     mean -0.0167   worst -0.0385

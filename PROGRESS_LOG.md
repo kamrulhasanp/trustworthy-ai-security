@@ -40,3 +40,8 @@
 - Published release v0.3.0 (baseline comparison). DOI: 10.5281/zenodo.25460757
 - Rewrote the preprint as an evidence study (Preprint_Draft_v2.docx). Ten references checked online.
 - Updated README with the new DOI.
+
+## 2026-12-20 (night)
+- Ran tool1_drift/extra_study.py (5 seeds, 20% and 2% labeled, both reference modes). Results: docs/extra_study_results_history.csv, docs/extra_study_results_yesterday.csv, and the two summary files.
+- Findings: the KS alarm with the history reference missed Thursday in 2 of 10 runs; with yesterday's traffic as reference it missed none. Alarms equal daily retraining on new-attack days. On simulated calm days, history-reference alarms saved nothing; yesterday-reference alarms cut retrains and labeled rows by two thirds at a cost of 0.2 points (20% labeled) and 2.5 points (2% labeled) of calm-day recall.
+- Wrote journal manuscript draft v1 (Tool 1 plus Tool 3 delay). Author line corrected to independent researcher.
